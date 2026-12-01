@@ -123,6 +123,7 @@ a:hover{color:var(--plan-dunkel)}
 .referenz-text h3{font-size:22px;margin-bottom:8px}
 .referenz-text p{margin:0 0 16px}
 .referenz-text p:last-child{margin:0}
+.referenz + .referenz{margin-top:64px;padding-top:64px;border-top:1px solid var(--linie)}
 
 /* ---------- Kontakt ---------- */
 .kontakt{display:flex;flex-wrap:wrap;gap:48px 64px}
