@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Büro | Peterschun</title>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="buero.css?v=1">
+<script src="app.js?v=1" defer></script>
+</head>
+<body>
+
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="leiste">
+  <div class="huelle leiste-in">
+    <a class="leiste-name" href="#/belege">Büro</a>
+    <nav aria-label="Bereiche">
+      <a href="#/belege" data-bereich="belege">Belege</a>
+      <a href="#/kunden" data-bereich="kunden">Kunden</a>
+      <a href="#/einstellungen" data-bereich="einstellungen">Einstellungen</a>
+    </nav>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main id="inhalt" class="huelle" tabindex="-1">
+  <p>Lädt …</p>
+  <noscript><p>Das Büro braucht JavaScript.</p></noscript>
+</main>
+
+<!-- Wird nur beim Drucken gezeigt -->
+<div id="druck" aria-hidden="true"></div>
+
+<dialog id="dialog"></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<datalist id="einheiten">
+  <option value="pauschal">
+  <option value="Std.">
+  <option value="Stück">
+  <option value="Monat">
+  <option value="Monate">
+  <option value="Seite">
+</datalist>
+
+</body>
+</html>

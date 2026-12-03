@@ -1,0 +1,9 @@
+# Kein Zugriff von außen auf die Daten des Büros.
+# Gelesen und geschrieben wird nur über ../api.php.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
