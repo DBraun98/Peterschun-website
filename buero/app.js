@@ -30,7 +30,10 @@ const kopie = (o) => (o == null ? o : JSON.parse(JSON.stringify(o)));
 const euro = (cent) => (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const mengeDe = (n) => Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: 2 });
 const preisFeld = (cent) => (cent ? (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
-const betragPos = (p) => Math.round((Number(p.menge) || 0) * (Number(p.preisCent) || 0));
+// Position: Betrag vor und nach ihrem Rabatt in Prozent (alles in Cent)
+const bruttoPos = (p) => Math.round((Number(p.menge) || 0) * (Number(p.preisCent) || 0));
+const rabattPos = (p) => Math.round((bruttoPos(p) * (Number(p.rabatt) || 0)) / 100);
+const betragPos = (p) => bruttoPos(p) - rabattPos(p);
 
 function plusTage(iso, tage) {
   if (!iso) return '';
@@ -280,7 +283,23 @@ window.addEventListener('beforeunload', (e) => {
 // ---------- Nachschlagen und Rechnen ----------
 const findeBeleg = (id) => stand.belege.find((b) => b.id === id);
 const findeKunde = (id) => stand.kunden.find((k) => k.id === id);
-const summe = (b) => b.positionen.reduce((s, p) => s + betragPos(p), 0);
+const zwischensumme = (b) => b.positionen.reduce((s, p) => s + betragPos(p), 0);
+// Rabatt auf den ganzen Beleg: in Prozent oder als fester Betrag (Cent).
+// Ein fester Betrag folgt dem Vorzeichen der Zwischensumme (wichtig für Stornos).
+function gesamtRabatt(b) {
+  const r = b.rabatt;
+  const z = zwischensumme(b);
+  if (!r || !Number(r.wert)) return 0;
+  if (r.art === 'betrag') return Math.sign(z) * Math.min(Math.abs(Number(r.wert)), Math.abs(z));
+  return Math.round((z * Number(r.wert)) / 100);
+}
+const summe = (b) => zwischensumme(b) - gesamtRabatt(b);
+function rabattText(b) {
+  const r = b.rabatt || {};
+  const name = String(r.text || '').trim() || 'Rabatt';
+  return r.art === 'betrag' ? name : `${name} ${mengeDe(r.wert)} %`;
+}
+const leererRabatt = () => ({ art: 'prozent', wert: 0, text: 'Rabatt' });
 const faelligAm = (b) => plusTage(b.datum, b.zielTage ?? stand.einstellungen.zielTage);
 const istOffen = (b) => b.art === 'rechnung' && b.status === 'fertig' && !b.bezahltAm && !b.storniertDurch;
 
@@ -437,7 +456,7 @@ function csvHerunterladen(jahr) {
 }
 
 // ---------- Neuer Beleg ----------
-const leerePosition = () => ({ id: neueId(), text: '', menge: 1, einheit: 'pauschal', preisCent: 0 });
+const leerePosition = () => ({ id: neueId(), text: '', menge: 1, einheit: 'pauschal', preisCent: 0, rabatt: 0 });
 
 function neuerBeleg(art, vorlage = {}) {
   const e = stand.einstellungen;
@@ -455,6 +474,7 @@ function neuerBeleg(art, vorlage = {}) {
     schluss: e.texte[art].schluss,
     positionen: vorlage.positionen ? kopie(vorlage.positionen).map((p) => ({ ...p, id: neueId() })) : [leerePosition()],
     leistung: vorlage.leistung || '',
+    rabatt: vorlage.rabatt ? kopie(vorlage.rabatt) : leererRabatt(),
     zielTage: e.zielTage,
     gueltigBis: art === 'angebot' ? plusTage(datum, e.gueltigTage) : '',
     bezug: vorlage.bezug || '',
@@ -471,7 +491,7 @@ function neuerBeleg(art, vorlage = {}) {
 
 function folgeBeleg(quelle, art) {
   const bezug = `${ARTEN[quelle.art].name} ${quelle.nummer} vom ${datumDe(quelle.datum)}`;
-  neuerBeleg(art, { kundeId: quelle.kundeId, betreff: quelle.betreff, positionen: quelle.positionen, bezug, bezugId: quelle.id });
+  neuerBeleg(art, { kundeId: quelle.kundeId, betreff: quelle.betreff, positionen: quelle.positionen, rabatt: quelle.rabatt, bezug, bezugId: quelle.id });
 }
 
 function stornieren(quelle) {
@@ -484,6 +504,7 @@ function stornieren(quelle) {
     kundeId: quelle.kundeId,
     betreff: quelle.betreff,
     positionen: quelle.positionen.map((p) => ({ ...p, preisCent: -p.preisCent })),
+    rabatt: quelle.rabatt,
     leistung: quelle.leistung,
     bezug: `Rechnung ${quelle.nummer} vom ${datumDe(quelle.datum)}`,
     bezugId: quelle.id,
@@ -516,11 +537,47 @@ function positionenHtml(b) {
         <div class="feld"><label for="p-${pid}-menge">Menge</label><input id="p-${pid}-menge" data-pos-feld="menge" inputmode="decimal" autocomplete="off" value="${h(mengeDe(p.menge))}"></div>
         <div class="feld"><label for="p-${pid}-einheit">Einheit</label><input id="p-${pid}-einheit" data-pos-feld="einheit" list="einheiten" autocomplete="off" value="${h(p.einheit)}"></div>
         <div class="feld"><label for="p-${pid}-preis">Einzelpreis in €</label><input id="p-${pid}-preis" data-pos-feld="preis" inputmode="decimal" autocomplete="off" value="${h(preisFeld(p.preisCent))}"></div>
-        <div class="pos-betrag"><span>Betrag</span><b data-betrag>${euro(betragPos(p))}</b></div>
+        <div class="feld"><label for="p-${pid}-rabatt">Rabatt in %</label><input id="p-${pid}-rabatt" data-pos-feld="rabatt" inputmode="decimal" autocomplete="off" placeholder="0" value="${h(Number(p.rabatt) ? mengeDe(p.rabatt) : '')}"></div>
       </div>
-      <div class="pos-werkzeug">${i > 0 ? '<button type="button" class="knopf-text" data-aktion="pos-hoch">Nach oben</button>' : ''}${b.positionen.length > 1 ? '<button type="button" class="knopf-text gefahr" data-aktion="pos-weg">Entfernen</button>' : ''}</div>
+      <div class="pos-fuss">
+        <div class="pos-werkzeug">${i > 0 ? '<button type="button" class="knopf-text" data-aktion="pos-hoch">Nach oben</button>' : ''}${b.positionen.length > 1 ? '<button type="button" class="knopf-text gefahr" data-aktion="pos-weg">Entfernen</button>' : ''}</div>
+        <p class="pos-betrag">Betrag <b data-betrag>${euro(betragPos(p))}</b></p>
+      </div>
     </div>`;
   }).join('');
+}
+
+function rabattFelderHtml(b) {
+  const r = b.rabatt || leererRabatt();
+  const wert = Number(r.wert) ? (r.art === 'betrag' ? preisFeld(r.wert) : mengeDe(r.wert)) : '';
+  return `
+      <fieldset class="rabatt-gesamt">
+        <legend>Rabatt auf den Gesamtbetrag <span class="frei">(optional)</span></legend>
+        <div class="rabatt-felder">
+          <div class="feld"><label for="f-rabatt-text">Bezeichnung</label><input id="f-rabatt-text" data-rabatt="text" autocomplete="off" placeholder="Rabatt" value="${h(r.text)}"></div>
+          <div class="feld"><label for="f-rabatt-wert">Höhe</label><input id="f-rabatt-wert" data-rabatt="wert" inputmode="decimal" autocomplete="off" placeholder="0" value="${h(wert)}"></div>
+          <div class="feld"><label for="f-rabatt-art">Art</label>
+            <select id="f-rabatt-art" data-rabatt="art">
+              <option value="prozent"${r.art !== 'betrag' ? ' selected' : ''}>Prozent</option>
+              <option value="betrag"${r.art === 'betrag' ? ' selected' : ''}>Euro</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>`;
+}
+
+function summenHtml(b) {
+  const gr = gesamtRabatt(b);
+  const zeilen = gr
+    ? `<p class="summen-zeile"><span>Zwischensumme</span><span>${euro(zwischensumme(b))}</span></p>
+       <p class="summen-zeile"><span>${h(rabattText(b))}</span><span>${euro(-gr)}</span></p>`
+    : '';
+  return `${zeilen}<p class="summe"><span>Gesamt</span><b id="summe">${euro(summe(b))}</b></p>`;
+}
+
+function summenNeu(b) {
+  const el = $('#summen');
+  if (el) el.innerHTML = summenHtml(b);
 }
 
 function entwurfHtml(b) {
@@ -553,7 +610,8 @@ function entwurfHtml(b) {
         <div id="positionen">${positionenHtml(b)}</div>
         <button type="button" class="knopf knopf-zweit" data-aktion="pos-neu">Position hinzufügen</button>
       </fieldset>
-      <p class="summe"><span>Gesamt</span><b id="summe">${euro(summe(b))}</b></p>
+      ${rabattFelderHtml(b)}
+      <div class="summen" id="summen">${summenHtml(b)}</div>
       <div class="feld">
         <label for="f-schluss">Schlusstext</label>
         <textarea id="f-schluss" data-feld="schluss" rows="6">${h(b.schluss)}</textarea>
@@ -642,13 +700,21 @@ function dokumentHtml(b) {
   if (b.art === 'angebot' && b.gueltigBis) info.push(['Gültig bis', datumDe(b.gueltigBis)]);
 
   const positionen = b.positionen.filter((p) => String(p.text).trim() || p.preisCent);
+  const mitRabatt = positionen.some((p) => Number(p.rabatt));
+  const spalten = mitRabatt ? 5 : 4;
   const zeilen = positionen.map((p, i) => `<tr>
       <td class="b-nr">${i + 1}</td>
       <td>${umbruch(p.text)}</td>
       <td class="b-zahl">${h(mengeDe(p.menge))} ${h(p.einheit)}</td>
       <td class="b-zahl">${euro(p.preisCent)}</td>
+      ${mitRabatt ? `<td class="b-zahl">${Number(p.rabatt) ? `${h(mengeDe(p.rabatt))} %` : ''}</td>` : ''}
       <td class="b-zahl">${euro(betragPos(p))}</td>
     </tr>`).join('');
+  const gr = gesamtRabatt(b);
+  const summenZeilen = (gr
+    ? `<tr class="b-zw"><th colspan="${spalten}">Zwischensumme</th><td class="b-zahl">${euro(zwischensumme(b))}</td></tr>
+       <tr class="b-ra"><th colspan="${spalten}">${h(rabattText(b))}</th><td class="b-zahl">${euro(-gr)}</td></tr>`
+    : '') + `<tr class="b-end"><th colspan="${spalten}">Gesamtbetrag</th><td class="b-zahl b-gesamt">${euro(summe(b))}</td></tr>`;
 
   const empf = k ? [k.firma, k.ansprechpartner, k.strasse, [k.plz, k.ort].filter(Boolean).join(' ')].filter(Boolean) : [];
   const anrede = (k && k.anrede) || 'Guten Tag,';
@@ -683,9 +749,9 @@ function dokumentHtml(b) {
     ${b.bezug ? `<p class="b-bezug">Bezug: ${h(b.bezug)}</p>` : ''}
     <div class="b-text"><p>${h(anrede)}</p>${absaetze(b.einleitung)}</div>
     <table class="b-pos">
-      <thead><tr><th class="b-nr">Pos.</th><th>Leistung</th><th class="b-zahl">Menge</th><th class="b-zahl">Einzelpreis</th><th class="b-zahl">Betrag</th></tr></thead>
+      <thead><tr><th class="b-nr">Pos.</th><th>Leistung</th><th class="b-zahl">Menge</th><th class="b-zahl">Einzelpreis</th>${mitRabatt ? '<th class="b-zahl">Rabatt</th>' : ''}<th class="b-zahl">Betrag</th></tr></thead>
       <tbody>${zeilen}</tbody>
-      <tfoot><tr><th colspan="4">Gesamtbetrag</th><td class="b-zahl b-gesamt">${euro(summe(b))}</td></tr></tfoot>
+      <tfoot>${summenZeilen}</tfoot>
     </table>
     ${a.hinweisSteuer ? `<p class="b-hinweis">${h(a.hinweisSteuer)}</p>` : ''}
     <div class="b-text">${absaetze(b.schluss)}</div>
@@ -792,22 +858,48 @@ function posFeld(el) {
     p[f] = el.value;
   } else {
     const n = zahlLesen(el.value);
-    if (Number.isNaN(n)) {
-      feldFehler(el, f === 'menge' ? 'Menge als Zahl eingeben, z. B. 1 oder 1,5.' : 'Preis als Zahl eingeben, z. B. 1.900 oder 49,00.');
+    const meldung = {
+      menge: 'Menge als Zahl eingeben, z. B. 1 oder 1,5.',
+      preis: 'Preis als Zahl eingeben, z. B. 1.900 oder 49,00.',
+      rabatt: 'Rabatt in Prozent eingeben, zwischen 0 und 100.',
+    }[f];
+    if (Number.isNaN(n) || (f === 'rabatt' && n !== null && (n < 0 || n > 100))) {
+      feldFehler(el, meldung);
       return;
     }
     feldFehler(el, '');
     if (f === 'menge') p.menge = n ?? 0;
+    else if (f === 'rabatt') p.rabatt = n ?? 0;
     else p.preisCent = Math.round((n ?? 0) * 100);
     box.querySelector('[data-betrag]').textContent = euro(betragPos(p));
-    $('#summe').textContent = euro(summe(b));
+    summenNeu(b);
   }
+  geaendert(b);
+}
+
+function rabattFeld(el) {
+  const b = findeBeleg(aktuellerBeleg);
+  if (!b || b.status === 'fertig') return;
+  if (!b.rabatt) b.rabatt = leererRabatt();
+  if (el.dataset.rabatt === 'text') {
+    b.rabatt.text = el.value;
+  } else {
+    const feld = $('#f-rabatt-wert');
+    const art = $('#f-rabatt-art').value;
+    const n = zahlLesen(feld.value);
+    const ok = !Number.isNaN(n) && (n === null || (n >= 0 && (art === 'betrag' || n <= 100)));
+    feldFehler(feld, ok ? '' : art === 'betrag' ? 'Rabatt als Betrag eingeben, z. B. 50 oder 49,90.' : 'Rabatt in Prozent eingeben, zwischen 0 und 100.');
+    if (!ok) return;
+    b.rabatt.art = art;
+    b.rabatt.wert = art === 'betrag' ? Math.round((n ?? 0) * 100) : n ?? 0;
+  }
+  summenNeu(b);
   geaendert(b);
 }
 
 function positionenNeu(b, fokusId) {
   $('#positionen').innerHTML = positionenHtml(b);
-  $('#summe').textContent = euro(summe(b));
+  summenNeu(b);
   if (fokusId) {
     const el = document.getElementById(`p-${fokusId}-text`);
     if (el) el.focus();
@@ -1252,6 +1344,7 @@ const AKTIONEN = {
       betreff: q.betreff,
       leistung: q.leistung,
       positionen: q.art === 'storno' ? q.positionen.map((p) => ({ ...p, preisCent: -p.preisCent })) : q.positionen,
+      rabatt: q.rabatt,
     });
   },
 
@@ -1284,6 +1377,7 @@ document.addEventListener('input', (e) => {
   const el = e.target;
   if (el.dataset.feld) belegFeld(el);
   else if (el.dataset.posFeld) posFeld(el);
+  else if (el.dataset.rabatt) rabattFeld(el);
   else if (el.dataset.einstellung) einstellungFeld(el);
   else if (el.dataset.naechste) naechsteSetzen(el);
   else if (el.id === 'steuer-jahr') {
@@ -1303,10 +1397,21 @@ document.addEventListener('change', (e) => {
     feldFehler(el, !el.value || ibanGueltig(el.value) ? '' : 'Die IBAN stimmt nicht. Prüf die Ziffern.');
     return;
   }
-  if ((el.dataset.posFeld === 'menge' || el.dataset.posFeld === 'preis') && el.getAttribute('aria-invalid') !== 'true') {
+  if (['menge', 'preis', 'rabatt'].includes(el.dataset.posFeld) && el.getAttribute('aria-invalid') !== 'true') {
     const b = findeBeleg(aktuellerBeleg);
     const p = b && b.positionen.find((x) => x.id === el.closest('[data-pos]').dataset.pos);
-    if (p) el.value = el.dataset.posFeld === 'menge' ? mengeDe(p.menge) : preisFeld(p.preisCent);
+    if (!p) return;
+    if (el.dataset.posFeld === 'menge') el.value = mengeDe(p.menge);
+    else if (el.dataset.posFeld === 'preis') el.value = preisFeld(p.preisCent);
+    else el.value = Number(p.rabatt) ? mengeDe(p.rabatt) : '';
+    return;
+  }
+  if (el.dataset.rabatt && el.dataset.rabatt !== 'text') {
+    const b = findeBeleg(aktuellerBeleg);
+    const feld = $('#f-rabatt-wert');
+    if (!b || !b.rabatt || !feld || feld.getAttribute('aria-invalid') === 'true') return;
+    const r = b.rabatt;
+    feld.value = Number(r.wert) ? (r.art === 'betrag' ? preisFeld(r.wert) : mengeDe(r.wert)) : '';
   }
 });
 

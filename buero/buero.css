@@ -16,6 +16,20 @@
   font-style:normal;font-weight:700;font-display:swap;
   src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");
 }
+/* Ziffern: nur 0 bis 9 kommen aus Source Sans 3 (SIL OFL), ruhiger als
+   die Ziffern von Atkinson. Alles andere bleibt Atkinson Hyperlegible. */
+@font-face{
+  font-family:"Ziffern";
+  font-style:normal;font-weight:400;font-display:swap;
+  src:url(/fonts/source-sans-3-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0030-0039;
+}
+@font-face{
+  font-family:"Ziffern";
+  font-style:normal;font-weight:700;font-display:swap;
+  src:url(/fonts/source-sans-3-latin-700-normal.woff2) format("woff2");
+  unicode-range:U+0030-0039;
+}
 
 :root{
   --edding:#1B2A3A;      /* Text */
@@ -35,7 +49,7 @@ body{
   margin:0;
   background:var(--papier);
   color:var(--edding);
-  font-family:"Atkinson Hyperlegible",system-ui,sans-serif;
+  font-family:"Ziffern","Atkinson Hyperlegible",system-ui,sans-serif;
   font-size:16px;
   line-height:1.5;
 }
@@ -163,21 +177,27 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 legend{font-weight:700;font-size:20px;padding:0;margin-bottom:8px}
 
 .pos{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-top:1px solid var(--linie)}
-.pos-zahlen{display:grid;grid-template-columns:1fr 1.3fr 1.4fr minmax(96px,auto);gap:12px;align-items:end}
-.pos-betrag{display:flex;flex-direction:column;justify-content:flex-end;min-height:44px;text-align:right;font-variant-numeric:tabular-nums}
-.pos-betrag span{font-weight:700}
-.pos-betrag b{line-height:44px;font-weight:400}
+.pos-zahlen{display:grid;grid-template-columns:.9fr 1.2fr 1.4fr 1fr;gap:12px;align-items:end}
+.pos-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:44px}
 .pos-werkzeug{display:flex;gap:24px}
-.pos-werkzeug:empty{display:none}
+.pos-betrag{margin:0 0 0 auto;font-variant-numeric:tabular-nums}
+.pos-betrag b{margin-left:8px}
 @media (max-width:480px){
   .pos-zahlen{grid-template-columns:1fr 1fr}
 }
 #positionen + .knopf{margin-top:8px}
 
+.rabatt-gesamt legend{font-size:17px}
+.rabatt-felder{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:end}
+@media (max-width:480px){
+  .rabatt-felder{grid-template-columns:1fr 1fr}
+  .rabatt-felder .feld:first-child{grid-column:1 / -1}
+}
+.summen{display:flex;flex-direction:column;gap:4px;padding-top:16px;border-top:2px solid var(--edding)}
+.summen-zeile{display:flex;justify-content:space-between;margin:0;color:var(--kabel);font-variant-numeric:tabular-nums}
 .summe{
   display:flex;justify-content:space-between;align-items:baseline;
-  margin:0;padding-top:16px;border-top:2px solid var(--edding);
-  font-size:20px;font-variant-numeric:tabular-nums;
+  margin:0;font-size:20px;font-variant-numeric:tabular-nums;
 }
 .summe b{color:var(--plan)}
 
@@ -231,7 +251,7 @@ dialog ul{margin:0 0 24px;padding-left:20px}
   position:relative;display:flex;flex-direction:column;
   width:210mm;min-height:296mm;padding:12mm 20mm 10mm 25mm;
   background:#FFFFFF;color:var(--edding);
-  font-family:"Atkinson Hyperlegible",system-ui,sans-serif;
+  font-family:"Ziffern","Atkinson Hyperlegible",system-ui,sans-serif;
   font-size:10pt;line-height:1.45;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
@@ -276,10 +296,11 @@ dialog ul{margin:0 0 24px;padding-left:20px}
 .b-pos tbody tr{break-inside:avoid}
 /* Summe nur einmal am Ende, nicht auf jeder Seite wiederholen */
 .b-pos tfoot{display:table-row-group;break-inside:avoid}
-.b-pos tfoot th,.b-pos tfoot td{
-  padding:3mm 0 0;border:0;border-top:.75pt solid var(--edding);
-  font-size:11pt;color:var(--edding);
-}
+.b-pos tfoot th,.b-pos tfoot td{padding:1.5mm 0 0;border:0;font-size:10pt;color:var(--edding)}
+.b-pos tfoot tr:first-child th,.b-pos tfoot tr:first-child td{padding-top:3mm;border-top:.75pt solid var(--edding)}
+.b-pos tfoot .b-zw th,.b-pos tfoot .b-ra th{font-weight:400}
+.b-pos tfoot .b-ra + .b-end th,.b-pos tfoot .b-ra + .b-end td{padding-top:2.5mm}
+.b-pos tfoot .b-end th,.b-pos tfoot .b-end td{font-size:11pt}
 .b-pos tfoot .b-zahl{padding-left:4mm}
 .b-pos tfoot .b-gesamt{color:var(--plan);font-weight:700}
 .b-hinweis{margin-top:3mm !important;font-size:9pt;color:var(--kabel)}
