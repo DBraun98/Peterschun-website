@@ -1,6 +1,7 @@
 /* ============================================================
    start.css: Startseite peterschun.com
-   Variante A „Nächster Schritt“, gewählt am 07.11.2026
+   Seit 04.12.2026 als digitale Visitenkarte. Merkmal: die Visitenkarte
+   im Kopfbereich. Der gelbe Zettel bleibt nur auf /website-paket/.
    Schrift: Atkinson Hyperlegible (lokal, /fonts/, SIL OFL)
    Die anderen Seiten nutzen weiter site.css.
    ============================================================ */
@@ -42,7 +43,9 @@ body{
 /* Silbentrennung nur am Handy, damit lange Woerter nicht ueberlaufen.
    Am Rechner bleibt der Text ungetrennt (auch der Name Peterschun). */
 p,li{hyphens:manual}
-@media (max-width:600px){p,li{hyphens:auto}}
+@media (max-width:600px){p,li{hyphens:auto;hyphenate-limit-chars:10 4 4}}
+/* Wortgruppen, die nie getrennt werden sollen, z. B. IT-Projekte */
+.ganz{white-space:nowrap}
 h1,h2,h3{margin:0;line-height:1.2}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--plan)}
@@ -55,7 +58,9 @@ a:hover{color:var(--plan-dunkel)}
 .kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-top:24px;padding-bottom:24px}
 .kopf-name{color:var(--edding);text-decoration:none;font-weight:700;font-size:22px}
 .kopf-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-.kopf-nav a{color:var(--edding)}
+.kopf-nav a{color:var(--edding);display:inline-flex;align-items:center;min-height:44px}
+.kopf-nav .kopf-kontakt{color:var(--plan);font-weight:700}
+@media (max-width:600px){.kopf-nav{gap:0 16px;font-size:16px}}
 
 /* ---------- Knöpfe ---------- */
 .knopf{
@@ -76,6 +81,23 @@ a:hover{color:var(--plan-dunkel)}
 .start-text{flex:1 1 520px;max-width:680px}
 .start h1{font-size:clamp(34px,3.2vw + 20px,56px);line-height:1.15;margin-bottom:24px}
 .start-unter{font-size:20px;color:var(--kabel);max-width:600px;margin:0 0 32px}
+.start-unter-eng{margin-bottom:16px}
+
+/* Das Merkmal der Startseite: eine Visitenkarte im Format 85 x 55 mm.
+   Liegt schräg über der Seite, deshalb der Schatten. */
+.karte{
+  flex:0 1 400px;aspect-ratio:85/55;padding:32px;border-radius:4px;
+  background:var(--edding);color:var(--whiteboard);
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  transform:rotate(-3deg);box-shadow:0 16px 32px rgba(27,42,58,.25);
+}
+.karte p{margin:0;hyphens:manual}
+.karte-name{font-size:26px;font-weight:700;line-height:1.2}
+.karte-rolle{font-size:16px;color:#C9D0D6}
+.karte-daten{font-size:16px;line-height:1.7}
+.karte a{color:var(--whiteboard);text-decoration:none}
+.karte a:hover{color:#FFFFFF;text-decoration:underline}
+.karte a:focus-visible{outline-color:#FFFFFF}
 
 /* Das Merkmal: der Haftzettel. Liegt über der Seite, deshalb der Schatten. */
 .zettel{flex:0 1 340px;background:var(--haftzettel);color:var(--edding);padding:32px;transform:rotate(-2deg);box-shadow:0 8px 16px rgba(27,42,58,.18)}
@@ -99,14 +121,6 @@ a:hover{color:var(--plan-dunkel)}
 .leistung p{flex:2 1 360px;margin:0;max-width:560px}
 .leistung-preis{flex:1 1 200px;display:flex;flex-direction:column;gap:8px}
 .leistung-preis b{font-variant-numeric:tabular-nums}
-
-/* ---------- Über mich ---------- */
-.ich{display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 64px}
-.ich-foto{flex:0 1 320px;margin:0}
-.ich-text{flex:1 1 420px;max-width:640px}
-.ich-text h2{margin-bottom:24px}
-.ich-text p{margin:0 0 16px}
-.ich-text p:last-child{margin:0}
 
 /* ---------- Ablauf ---------- */
 .schritte{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:48px 32px}
@@ -136,6 +150,7 @@ a:hover{color:var(--plan-dunkel)}
 .kontakt-text p{margin:0 0 16px}
 .kontakt-text a{color:var(--edding)}
 .kontakt-tel{font-weight:700}
+.kontakt-text .kontakt-wa{color:var(--plan)}
 
 .formular{flex:1 1 420px;max-width:560px;display:flex;flex-direction:column;gap:24px;position:relative}
 .feld{display:flex;flex-direction:column;gap:8px}
@@ -163,7 +178,7 @@ a:hover{color:var(--plan-dunkel)}
 .spamfalle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* ---------- Fuß ---------- */
-.fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-top:48px;padding-bottom:48px;color:var(--kabel);font-size:16px}
+.fuss{border-top:1px solid var(--linie);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-top:48px;padding-bottom:48px;color:var(--kabel);font-size:16px}
 .fuss a{color:var(--kabel)}
 .fuss-links{display:flex;gap:24px}
 
