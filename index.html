@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Dennis Peterschun aus Bassum: Websites und IT-Projekte</title>
 <meta name="description" content="Ich baue Websites und kümmere mich um IT-Projekte. Ich berate nicht nur, ich baue selbst und bleibe dran, bis es läuft. Website zum Festpreis von 1.900 €.">
 <link rel="canonical" href="https://peterschun.com/">
@@ -14,30 +17,60 @@
 <meta property="og:url" content="https://peterschun.com/">
 <meta property="og:title" content="Dennis Peterschun: Websites und IT-Projekte aus Bassum">
 <meta property="og:description" content="Ich baue Websites und kümmere mich um IT-Projekte. Ich berate nicht nur, ich baue selbst und bleibe dran, bis es läuft.">
+<meta property="og:image" content="https://peterschun.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dennis Peterschun: Ich baue Websites und kümmere mich um IT-Projekte.">
+<meta name="twitter:card" content="summary_large_image">
 
-<!-- Firmenangaben fuer Google. Muessen zum Impressum und zum Google-Unternehmensprofil passen. -->
+<!-- Firmenangaben fuer Google und KI-Suchen. Muessen zum Impressum und zum Google-Unternehmensprofil passen. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Peterschun Websites & IT-Beratung",
-  "url": "https://peterschun.com/",
-  "telephone": "+49 177 7511060",
-  "email": "dennis@peterschun.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Kirchstraße 1a",
-    "postalCode": "27211",
-    "addressLocality": "Bassum",
-    "addressCountry": "DE"
-  },
-  "areaServed": "Landkreis Diepholz",
-  "founder": { "@type": "Person", "name": "Dennis Peterschun" },
-  "sameAs": ["https://www.instagram.com/peterschun.web/"]
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://peterschun.com/#firma",
+      "name": "Peterschun Websites & IT-Beratung",
+      "url": "https://peterschun.com/",
+      "logo": "https://peterschun.com/icon-192.png",
+      "image": "https://peterschun.com/assets/og.jpg",
+      "description": "Dennis Peterschun aus Bassum baut Websites zum Festpreis und kümmert sich um Digitalisierung und IT-Projekte. Er berät nicht nur, er baut die Lösung selbst und bleibt dran, bis sie läuft.",
+      "foundingDate": "2026-10-01",
+      "telephone": "+49 177 7511060",
+      "email": "dennis@peterschun.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kirchstraße 1a",
+        "postalCode": "27211",
+        "addressLocality": "Bassum",
+        "addressRegion": "Niedersachsen",
+        "addressCountry": "DE"
+      },
+      "areaServed": { "@type": "Country", "name": "Deutschland" },
+      "knowsAbout": ["Websites", "Webhosting", "Google-Unternehmensprofil", "Digitalisierung von Abläufen", "IT-Projektmanagement", "Softwareauswahl und -einführung"],
+      "founder": { "@id": "https://peterschun.com/#dennis" },
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Website-Paket",
+        "url": "https://peterschun.com/website-paket/",
+        "price": "1900",
+        "priceCurrency": "EUR"
+      },
+      "sameAs": ["https://www.instagram.com/peterschun.web/"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://peterschun.com/#dennis",
+      "name": "Dennis Peterschun",
+      "jobTitle": "IT-Projektmanager",
+      "worksFor": { "@id": "https://peterschun.com/#firma" }
+    }
+  ]
 }
 </script>
 <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/start.css?v=5">
+<link rel="stylesheet" href="/assets/start.css?v=6">
 </head>
 <body>
 
@@ -64,7 +97,9 @@
         <a class="knopf knopf-zweit" href="tel:+491777511060">0177 7511060 anrufen</a>
       </div>
     </div>
-    <!-- Das Merkmal: eine echte Visitenkarte, leicht schräg -->
+    <!-- Das Merkmal: eine echte Visitenkarte, leicht schräg.
+         Telefonnummer ohne Link: der Knopf "anrufen" steht direkt daneben, zwei Links
+         untereinander auf der schraegen Karte waren zu eng zum Antippen. -->
     <aside class="karte" aria-label="Visitenkarte">
       <div>
         <p class="karte-name">Dennis Peterschun</p>
@@ -72,7 +107,7 @@
       </div>
       <p class="karte-daten">
         Bassum<br>
-        <a href="tel:+491777511060">0177 7511060</a><br>
+        0177 7511060<br>
         <a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a>
       </p>
     </aside>
@@ -134,6 +169,7 @@
           <p>Ich zeige Ihnen alles, bis Sie selbst damit klarkommen.</p>
         </li>
       </ol>
+
     </div>
   </section>
 
