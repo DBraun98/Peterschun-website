@@ -722,9 +722,11 @@ function dokumentHtml(b) {
 
   const fuss1 = [`<b>${h(a.firma)}</b>`, a.inhaber && `Inhaber ${h(a.inhaber)}`, h(a.strasse), h([a.plz, a.ort].filter(Boolean).join(' '))].filter(Boolean);
   const fuss2 = [a.telefon && `Telefon ${h(a.telefon)}`, a.email && h(a.email), a.web && h(a.web)].filter(Boolean);
+  // Kontoinhaber steht immer im Fuß, damit Überweisungen den richtigen Empfänger haben
+  const kontoinhaber = a.kontoinhaber || a.inhaber;
   const fuss3 = [
+    kontoinhaber && `Kontoinhaber ${h(kontoinhaber)}`,
     a.bank && h(a.bank),
-    a.kontoinhaber && a.kontoinhaber !== a.inhaber && `Kontoinhaber ${h(a.kontoinhaber)}`,
     a.iban && `IBAN ${h(ibanGruppen(a.iban))}`,
     a.bic && `BIC ${h(a.bic)}`,
     a.steuernummer && `Steuernummer ${h(a.steuernummer)}`,
