@@ -210,3 +210,12 @@ a:hover{color:var(--plan-dunkel)}
 .option ul{margin:0;padding-left:24px}
 .option li{margin-bottom:8px}
 
+/* ---------- Das Wichtigste in Kürze (unter dem Ablauf) ---------- */
+.fakten{margin-top:96px;max-width:760px}
+.fakten h3{font-size:22px;margin-bottom:24px}
+.fakten dl{margin:0}
+.fakten dl div{display:flex;flex-wrap:wrap;gap:4px 32px;border-top:1px solid var(--linie);padding:16px 0}
+.fakten dl div:last-child{border-bottom:1px solid var(--linie)}
+.fakten dt{flex:0 0 200px;font-weight:700}
+.fakten dd{flex:1 1 320px;margin:0}
+
