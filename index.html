@@ -235,14 +235,14 @@
 
       <!--
         ============================================================
-        FORMULAR -> BREVO (gleiches Formular wie bisher)
-        /assets/formular.js sendet per fetch und wertet Brevos Antwort aus.
+        FORMULAR -> /kontakt/senden.php -> BREVO UND MAIL (gleiches Formular wie bisher)
+        /assets/formular.js sendet per fetch und wertet die Antwort aus.
         Nur bei success=true geht es weiter auf /danke/.
         BETRIEBS_ID ist in Brevo ein PFLICHTFELD, daher "ohne-code".
         Liegt ein Brief-Code vor, ueberschreibt kampagne.js den Wert.
         ============================================================
       -->
-      <form class="formular" id="startform" method="POST" action="https://5ef05d4b.sibforms.com/serve/MUIFAOG_kzF7gEfIKlfgpd4YHilKtta9MrncFHybxe9r6CNFog4uCSdHjVOCHAi2CbDOEfI6sT3NvslYu-EPuZFCr_Xpe6YeKYNn69Cg6x83BeqYD-tVsCveq2nKJkvJA7Xu9Pe-bIutdazfl6TURyAH5Kf-Uml3NOIwUeANCVkw9rrYBLKov-1M-BVN_nUVIpWchR8IECwDxZhqCQ==" data-formular novalidate>
+      <form class="formular" id="startform" method="POST" action="/kontakt/senden.php" data-formular novalidate>
         <div class="feld">
           <label for="s-name">Name</label>
           <input type="text" id="s-name" name="NACHNAME" autocomplete="name" maxlength="200" required>
@@ -299,7 +299,7 @@
 </footer>
 
 <script src="/assets/kampagne.js?v=4"></script>
-<script src="/assets/formular.js?v=4"></script>
+<script src="/assets/formular.js?v=5"></script>
 
 </body>
 </html>

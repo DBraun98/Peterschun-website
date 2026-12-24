@@ -7,15 +7,20 @@
    Ablauf:
    1. Pflichtfelder pruefen. Fehlt etwas, bleibt die Seite stehen
       und das erste fehlende Feld bekommt den Fokus.
-   2. Versand per fetch an die action-URL des Formulars. Brevo
-      erlaubt CORS und antwortet mit JSON:
-         {"success":true, "message":"..."}
+   2. Versand per fetch an die action-URL des Formulars, das ist
+      seit 24.12.2026 /kontakt/senden.php. Das Skript traegt die
+      Anfrage in Brevo ein, schickt eine Mail an Dennis und
+      antwortet wie bisher Brevo:
+         {"success":true}
          {"success":false,"errors":{"FELD":"..."}}
-      Die Antwort ist also lesbar — anders als frueher, als der
-      POST blind in ein verstecktes Iframe ging.
+      Fuer den Spamschutz holt sich das Formular beim ersten
+      Tippen eine Zeitmarke vom Server und schickt sie mit.
    3. Nur bei success=true geht es weiter auf /danke/. Der
       Brief-Code wird mitgenommen. Ein Formular kann mit
       data-danke="/verein/danke/" eine eigene Dankeseite angeben.
+      Mit data-fertig="gesendet" bleibt der Besucher auf der Seite:
+      Das Formular verschwindet und das Element mit dieser id
+      erscheint.
    4. Bei Ablehnung, Netzfehler oder Zeitueberschreitung erscheint
       der Hinweis mit Telefonnummer und E-Mail, der Knopf wird
       wieder frei, und der Grund steht in der Browser-Konsole.
@@ -31,6 +36,7 @@
 
   var DANKE    = "/danke/";
   var WARTEN   = 20000;          /* 20 Sekunden bis zum Abbruch */
+  var MARKE_MIN = 3500;          /* etwas mehr als MIN_SEKUNDEN in senden.php */
   var MAIL     = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var SPEICHER = "peterschun_kampagne";
 
@@ -80,6 +86,25 @@
     return fehlend;
   }
 
+  /* ---------- Zeitmarke fuer den Spamschutz ---------- */
+
+  function markeHolen(adresse) {
+    var geholt = Date.now();
+    return window.fetch(adresse + "?marke=1", { headers: { "Accept": "application/json" }, cache: "no-store" })
+      .then(function (antwort) { return antwort.json(); })
+      .then(function (daten) { return { wert: String(daten.marke || ""), geholt: geholt }; });
+  }
+
+  /* Wartet, bis die Marke alt genug ist. Das merkt nur, wer in
+     unter vier Sekunden fertig ist. */
+  function reifen(marke) {
+    var rest = MARKE_MIN - (Date.now() - marke.geholt);
+    if (rest <= 0) return Promise.resolve(marke);
+    return new Promise(function (weiter) {
+      window.setTimeout(function () { weiter(marke); }, rest);
+    });
+  }
+
   /* ---------- Ein Formular einrichten ---------- */
 
   function einrichten(form) {
@@ -89,6 +114,15 @@
 
     var knopfText = knopf ? knopf.textContent : "";
     var laeuft = false;
+    var marke = null;            /* Versprechen auf die Zeitmarke */
+
+    function markeBereit() {
+      if (!marke) {
+        marke = markeHolen(form.action);
+        marke.catch(function () { marke = null; });
+      }
+      return marke;
+    }
 
     function anzeigen(el) { if (el) el.classList.add("on"); }
     function verbergen(el) { if (el) el.classList.remove("on"); }
@@ -107,6 +141,22 @@
       if (panne) panne.scrollIntoView({ block: "center", behavior: "smooth" });
       if (window.console) window.console.warn("[Formular] Versand nicht erfolgreich:", grund);
     }
+
+    function geschafft() {
+      var fertig = document.getElementById(form.getAttribute("data-fertig") || "");
+      if (!fertig) {
+        zurDankeseite(form.getAttribute("data-danke"));
+        return;
+      }
+      freigeben();
+      form.reset();
+      form.hidden = true;
+      fertig.hidden = false;
+      fertig.focus();
+      document.dispatchEvent(new CustomEvent("anfrage-gesendet"));
+    }
+
+    form.addEventListener("focusin", markeBereit);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -127,7 +177,7 @@
         knopf.textContent = "Wird gesendet";
       }
 
-      /* Abbruch, falls Brevo nicht rechtzeitig antwortet. */
+      /* Abbruch, falls der Server nicht rechtzeitig antwortet. */
       var abbruch = null;
       var uhr = null;
       if (typeof AbortController === "function") {
@@ -135,33 +185,45 @@
         uhr = window.setTimeout(function () { abbruch.abort(); }, WARTEN);
       }
 
-      var auftrag = {
-        method: "POST",
-        body: new URLSearchParams(new FormData(form)),
-        headers: { "Accept": "application/json" }
-      };
-      if (abbruch) auftrag.signal = abbruch.signal;
-
-      window.fetch(form.action, auftrag)
-        .then(function (antwort) {
+      function senden(versuch) {
+        return markeBereit().then(reifen).then(function (m) {
+          var daten = new FormData(form);
+          daten.set("marke", m.wert);
+          var auftrag = {
+            method: "POST",
+            body: new URLSearchParams(daten),
+            headers: { "Accept": "application/json" }
+          };
+          if (abbruch) auftrag.signal = abbruch.signal;
+          return window.fetch(form.action, auftrag);
+        }).then(function (antwort) {
           return antwort.text().then(function (text) {
-            return { ok: antwort.ok, status: antwort.status, text: text };
+            var daten = null;
+            try { daten = JSON.parse(text); } catch (e) { /* kein JSON */ }
+
+            /* Marke abgelaufen, weil die Seite lange offen war: einmal neu holen. */
+            if (versuch === 1 && daten && daten.errors && daten.errors.marke) {
+              marke = null;
+              return senden(2);
+            }
+            return { ok: antwort.ok, status: antwort.status, text: text, daten: daten };
           });
-        })
+        });
+      }
+
+      senden(1)
         .then(function (a) {
           if (uhr) window.clearTimeout(uhr);
-
-          var daten = null;
-          try { daten = JSON.parse(a.text); } catch (e) { /* kein JSON */ }
-
-          if (a.ok && daten && daten.success === true) {
-            zurDankeseite(form.getAttribute("data-danke"));
+          marke = null;
+          if (a.ok && a.daten && a.daten.success === true) {
+            geschafft();
             return;
           }
-          scheitern("HTTP " + a.status + " — " + a.text.slice(0, 300));
+          scheitern("HTTP " + a.status + ": " + a.text.slice(0, 300));
         })
         .catch(function (fehler) {
           if (uhr) window.clearTimeout(uhr);
+          marke = null;
           scheitern(String(fehler));
         });
     });

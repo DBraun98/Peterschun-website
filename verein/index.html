@@ -195,7 +195,7 @@
 
       <!--
         ============================================================
-        FORMULAR -> BREVO (dasselbe Formular wie auf den Branchenseiten)
+        FORMULAR -> /kontakt/senden.php -> BREVO UND MAIL (dasselbe Formular wie auf den Branchenseiten)
         /assets/formular.js sendet per fetch und leitet nur bei
         success=true weiter, hier auf /verein/danke/ (data-danke).
 
@@ -208,7 +208,7 @@
         ============================================================
       -->
       <form class="form" id="vereinsform" method="POST"
-            action="https://5ef05d4b.sibforms.com/serve/MUIFAOG_kzF7gEfIKlfgpd4YHilKtta9MrncFHybxe9r6CNFog4uCSdHjVOCHAi2CbDOEfI6sT3NvslYu-EPuZFCr_Xpe6YeKYNn69Cg6x83BeqYD-tVsCveq2nKJkvJA7Xu9Pe-bIutdazfl6TURyAH5Kf-Uml3NOIwUeANCVkw9rrYBLKov-1M-BVN_nUVIpWchR8IECwDxZhqCQ=="
+            action="/kontakt/senden.php"
             data-formular data-danke="/verein/danke/" novalidate>
         <div class="field-2">
           <div class="field">
@@ -292,7 +292,7 @@
 </footer>
 
 <script src="/assets/kampagne.js?v=4"></script>
-<script src="/assets/formular.js?v=4"></script>
+<script src="/assets/formular.js?v=5"></script>
 <script>
 /* Code aus dem Brief (VA-01 usw.) in die versteckten Felder uebernehmen.
    BETRIEBS_ID darf nie leer sein, sonst verwirft Brevo die Anmeldung. */

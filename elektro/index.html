@@ -85,7 +85,7 @@
       <div class="contact-split">
         <!--
           ============================================================
-          FORMULAR -> BREVO
+          FORMULAR -> /kontakt/senden.php -> BREVO UND MAIL
           /assets/formular.js sendet per fetch an die action-URL des
           Brevo-Formulars und liest die Antwort aus (JSON, CORS erlaubt).
           Nur bei success=true geht es weiter auf /danke/, sonst
@@ -106,7 +106,7 @@
           ============================================================
         -->
         <form class="form" id="kampagnenform" method="POST"
-              action="https://5ef05d4b.sibforms.com/serve/MUIFAOG_kzF7gEfIKlfgpd4YHilKtta9MrncFHybxe9r6CNFog4uCSdHjVOCHAi2CbDOEfI6sT3NvslYu-EPuZFCr_Xpe6YeKYNn69Cg6x83BeqYD-tVsCveq2nKJkvJA7Xu9Pe-bIutdazfl6TURyAH5Kf-Uml3NOIwUeANCVkw9rrYBLKov-1M-BVN_nUVIpWchR8IECwDxZhqCQ==" data-formular novalidate>
+              action="/kontakt/senden.php" data-formular novalidate>
           <div class="field-2">
             <div class="field">
               <label for="k-name">Name</label>
@@ -193,6 +193,6 @@
 </footer>
 
 <script src="/assets/kampagne.js?v=4"></script>
-<script src="/assets/formular.js?v=4"></script>
+<script src="/assets/formular.js?v=5"></script>
 </body>
 </html>
