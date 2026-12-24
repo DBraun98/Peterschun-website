@@ -6,36 +6,46 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Dennis Peterschun aus Bassum: Websites und IT-Projekte</title>
-<meta name="description" content="Ich baue Websites und kümmere mich um IT-Projekte. Ich berate nicht nur, ich baue selbst und bleibe dran, bis es läuft. Website zum Festpreis von 1.900 €.">
+<title>Websites für Bands, DJs und Gründer | Dennis Peterschun</title>
+<meta name="description" content="Ich bin Dennis aus Bassum und baue Websites für Bands, DJs, Musiker und Gründer. Ab 999 €, fertig in 2 bis 3 Wochen. Du siehst den Entwurf, bevor du zahlst.">
 <link rel="canonical" href="https://peterschun.com/">
+<meta name="theme-color" content="#14182E">
 
-<!-- Vorschau beim Teilen (WhatsApp, LinkedIn, Facebook) -->
+<!-- Vorschau beim Teilen (WhatsApp, Instagram, LinkedIn) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Peterschun Websites &amp; IT-Beratung">
 <meta property="og:url" content="https://peterschun.com/">
-<meta property="og:title" content="Dennis Peterschun: Websites und IT-Projekte aus Bassum">
-<meta property="og:description" content="Ich baue Websites und kümmere mich um IT-Projekte. Ich berate nicht nur, ich baue selbst und bleibe dran, bis es läuft.">
-<meta property="og:image" content="https://peterschun.com/assets/og.jpg">
+<meta property="og:title" content="Du machst die Show. Ich bau die Website.">
+<meta property="og:description" content="Websites für Bands, DJs, Musiker und Gründer. Ab 999 €, fertig in 2 bis 3 Wochen.">
+<meta property="og:image" content="https://peterschun.com/assets/og-buehne.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dennis Peterschun: Ich baue Websites und kümmere mich um IT-Projekte.">
+<meta property="og:image:alt" content="Drei Scheinwerfer in Gelb, Rosa und Türkis. Darüber steht: Du machst die Show. Ich bau die Website.">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Firmenangaben fuer Google und KI-Suchen. Muessen zum Impressum und zum Google-Unternehmensprofil passen. -->
+<!-- Firmenangaben fuer Google und KI-Suchen. Muessen zum Impressum, zum Google-Unternehmensprofil
+     und zu den Preisen weiter unten passen. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://peterschun.com/#website",
+      "url": "https://peterschun.com/",
+      "name": "Peterschun Websites & IT-Beratung",
+      "inLanguage": "de-DE",
+      "publisher": { "@id": "https://peterschun.com/#firma" }
+    },
     {
       "@type": "ProfessionalService",
       "@id": "https://peterschun.com/#firma",
       "name": "Peterschun Websites & IT-Beratung",
       "url": "https://peterschun.com/",
       "logo": "https://peterschun.com/icon-192.png",
-      "image": "https://peterschun.com/assets/og.jpg",
-      "description": "Dennis Peterschun aus Bassum baut Websites zum Festpreis und kümmert sich um Digitalisierung und IT-Projekte. Er berät nicht nur, er baut die Lösung selbst und bleibt dran, bis sie läuft.",
+      "image": "https://peterschun.com/assets/og-buehne.jpg",
+      "description": "Dennis Peterschun aus Bassum baut Websites für Bands, DJs, Musiker und junge Unternehmen, ab 999 €. Dazu kommen IT-Projekte wie Shops, Buchungsanfragen, Angebote und Rechnungen.",
       "foundingDate": "2026-10-01",
       "telephone": "+49 177 7511060",
       "email": "dennis@peterschun.com",
@@ -48,15 +58,26 @@
         "addressCountry": "DE"
       },
       "areaServed": { "@type": "Country", "name": "Deutschland" },
-      "knowsAbout": ["Websites", "Webhosting", "Google-Unternehmensprofil", "Digitalisierung von Abläufen", "IT-Projektmanagement", "Softwareauswahl und -einführung"],
+      "knowsAbout": ["Websites für Bands", "Websites für DJs", "Websites für Musiker", "Websites für Gründer", "Webhosting", "Google-Unternehmensprofil", "IT-Projektmanagement"],
       "founder": { "@id": "https://peterschun.com/#dennis" },
-      "makesOffer": {
-        "@type": "Offer",
-        "name": "Website-Paket",
-        "url": "https://peterschun.com/website-paket/",
-        "price": "1900",
-        "priceCurrency": "EUR"
-      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Onepager",
+          "description": "Eine lange Seite mit Texten, Kontakt, Impressum, Datenschutz und Hosting im ersten Jahr. Fertig in 2 bis 3 Wochen.",
+          "url": "https://peterschun.com/#preise",
+          "price": "999",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Website",
+          "description": "Sechs Seiten mit Texten, Kontaktformular, eingerichtetem Google-Unternehmensprofil und Hosting im ersten Jahr. Fertig in 2 bis 3 Wochen.",
+          "url": "https://peterschun.com/#preise",
+          "price": "1900",
+          "priceCurrency": "EUR"
+        }
+      ],
       "sameAs": ["https://www.instagram.com/peterschun.web/"]
     },
     {
@@ -69,237 +90,303 @@
   ]
 }
 </script>
-<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/start.css?v=6">
+
+<!-- Schriften liegen lokal in /fonts/ -->
+<link rel="preload" href="/fonts/special-gothic-expanded-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/special-gothic-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/buehne.css?v=1">
 </head>
 <body>
 
-<header class="huelle kopf">
-  <a class="kopf-name" href="/">Dennis Peterschun</a>
-  <nav class="kopf-nav" aria-label="Hauptmenü">
-    <a href="#leistungen">Leistungen</a>
-    <a href="#ablauf">Ablauf</a>
-    <a href="#referenzen">Referenzen</a>
-    <a class="kopf-kontakt" href="#kontakt">Kontakt</a>
-  </nav>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="oben">
+  <div class="kopf">
+    <a class="marke" href="/">Peterschun</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#lineup">Projekte</a>
+      <a href="#preise">Preise</a>
+      <a href="#ablauf">Ablauf</a>
+      <a class="knopf knopf-klein" href="#kontakt">Schreib mir</a>
+    </nav>
+  </div>
+  <svg aria-hidden="true" width="100%" height="28"><defs><pattern id="traverse" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 26L28 2L56 26" fill="none" stroke="#14182E" stroke-width="3"></path></pattern></defs><rect width="100%" height="28" fill="url(#traverse)"></rect><rect width="100%" height="4" fill="#14182E"></rect><rect y="24" width="100%" height="4" fill="#14182E"></rect></svg>
 </header>
 
-<main id="top">
+<main>
 
-  <!-- ---------- Start ---------- -->
-  <section class="huelle start">
-    <div class="start-text">
-      <h1>Ich baue Websites und kümmere mich um <span class="ganz">IT-Projekte.</span></h1>
-      <p class="start-unter start-unter-eng">Ich bin Dennis Peterschun aus Bassum und leite hauptberuflich <span class="ganz">IT-Projekte.</span> Seit Oktober 2026 mache ich das auch selbstständig, von der ersten Website bis zum digitalen Ablauf. Ich berate nicht nur, ich baue selbst und bleibe dran, bis es läuft.</p>
-      <p class="start-unter">Weil ich das nebenberuflich mache, nehme ich nur wenige Aufträge gleichzeitig an. Dafür haben Sie immer mich am Telefon.</p>
-      <div class="knopfreihe">
-        <a class="knopf" href="#kontakt">Nachricht schreiben</a>
-        <a class="knopf knopf-zweit" href="tel:+491777511060">0177 7511060 anrufen</a>
+  <!-- ---------- Bühne ----------
+       Die Lampen und Lichtkegel zeichnet /assets/buehne.js. -->
+  <section class="held" id="start">
+    <svg class="licht" aria-hidden="true" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <linearGradient id="wand" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#F1F4F9"></stop><stop offset="1" stop-color="#DCE3EF"></stop></linearGradient>
+        <linearGradient id="boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3CCDF"></stop><stop offset=".45" stop-color="#DAE1ED"></stop><stop offset="1" stop-color="#EBEFF6"></stop></linearGradient>
+        <linearGradient id="v1" class="v1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="1"></stop><stop offset=".5" stop-opacity=".8"></stop><stop offset="1" stop-opacity=".4"></stop></linearGradient>
+        <linearGradient id="v2" class="v2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="1"></stop><stop offset=".5" stop-opacity=".8"></stop><stop offset="1" stop-opacity=".4"></stop></linearGradient>
+        <linearGradient id="v3" class="v3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="1"></stop><stop offset=".5" stop-opacity=".8"></stop><stop offset="1" stop-opacity=".4"></stop></linearGradient>
+        <linearGradient id="v4" class="v4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".5"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient>
+        <radialGradient id="f1" class="v1"><stop offset="0"></stop><stop offset=".65" stop-opacity=".85"></stop><stop offset="1" stop-opacity="0"></stop></radialGradient>
+        <radialGradient id="f2" class="v2"><stop offset="0"></stop><stop offset=".65" stop-opacity=".85"></stop><stop offset="1" stop-opacity="0"></stop></radialGradient>
+        <radialGradient id="f3" class="v3"><stop offset="0"></stop><stop offset=".65" stop-opacity=".85"></stop><stop offset="1" stop-opacity="0"></stop></radialGradient>
+      </defs>
+      <rect class="wand" width="100%" height="650" fill="url(#wand)"></rect>
+      <rect class="boden" y="650" width="100%" height="210" fill="url(#boden)"></rect>
+      <path class="dielen" fill="none" stroke="#14182E" stroke-width="1.5" stroke-opacity=".1"></path>
+      <path class="strahl-hinten" fill="url(#v4)"></path>
+      <path class="strahl-hinten" fill="url(#v4)"></path>
+      <path class="strahl-hinten" fill="url(#v4)"></path>
+      <path class="strahl-hinten" fill="url(#v4)"></path>
+      <rect y="128" width="100%" height="2" fill="#AEB8D1"></rect>
+      <rect y="136" width="100%" height="2" fill="#AEB8D1"></rect>
+      <g class="lampe-hinten" fill="#AEB8D1"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></g>
+      <g class="lampe-hinten" fill="#AEB8D1"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></g>
+      <g class="lampe-hinten" fill="#AEB8D1"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></g>
+      <g class="lampe-hinten" fill="#AEB8D1"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></g>
+      <g class="strahler"><ellipse fill="url(#f1)"></ellipse><path fill="url(#v1)" opacity=".32"></path><path fill="url(#v1)" opacity=".34"></path><path fill="url(#v1)" opacity=".38"></path><path fill="url(#v1)" opacity=".5"></path></g>
+      <g class="strahler"><ellipse fill="url(#f2)"></ellipse><path fill="url(#v2)" opacity=".32"></path><path fill="url(#v2)" opacity=".34"></path><path fill="url(#v2)" opacity=".38"></path><path fill="url(#v2)" opacity=".5"></path></g>
+      <g class="strahler"><ellipse fill="url(#f3)"></ellipse><path fill="url(#v3)" opacity=".32"></path><path fill="url(#v3)" opacity=".34"></path><path fill="url(#v3)" opacity=".38"></path><path fill="url(#v3)" opacity=".5"></path></g>
+      <g class="lampe-vorn" fill="#14182E"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path><path d="M5 10H15L21 46H9Z" fill="#65709F"></path><ellipse class="ton l1" cy="46" rx="21" ry="6" stroke="#14182E" stroke-width="2"></ellipse></g>
+      <g class="lampe-vorn" fill="#14182E"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path><path d="M5 10H15L21 46H9Z" fill="#65709F"></path><ellipse class="ton l2" cy="46" rx="21" ry="6" stroke="#14182E" stroke-width="2"></ellipse></g>
+      <g class="lampe-vorn" fill="#14182E"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path><path d="M5 10H15L21 46H9Z" fill="#65709F"></path><ellipse class="ton l3" cy="46" rx="21" ry="6" stroke="#14182E" stroke-width="2"></ellipse></g>
+    </svg>
+
+    <div class="held-text" id="inhalt">
+      <h1>Du machst <br class="um">die Show.<br>Ich bau die <br class="um">Website.</h1>
+      <p>Ich bin Dennis und baue Websites für Bands, DJs, Musiker und alle, die gerade ihr eigenes Ding starten. Du redest nur mit mir und siehst deinen Entwurf, bevor du zahlst.</p>
+      <div class="held-los">
+        <a class="knopf" href="#kontakt">Schreib mir</a>
+        <p>Ab 999&nbsp;€.<br>Fertig in 2 bis 3 Wochen.</p>
       </div>
     </div>
-    <!-- Das Merkmal: eine echte Visitenkarte, leicht schräg.
-         Telefonnummer ohne Link: der Knopf "anrufen" steht direkt daneben, zwei Links
-         untereinander auf der schraegen Karte waren zu eng zum Antippen. -->
-    <aside class="karte" aria-label="Visitenkarte">
-      <div>
-        <p class="karte-name">Dennis Peterschun</p>
-        <p class="karte-rolle">Websites und IT-Projekte</p>
-      </div>
-      <p class="karte-daten">
-        Bassum<br>
-        0177 7511060<br>
-        <a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a>
-      </p>
-    </aside>
   </section>
 
-  <!-- ---------- Leistungen ---------- -->
-  <section class="abschnitt grau" id="leistungen">
-    <div class="huelle">
-      <h2>Was ich mache</h2>
+  <!-- ---------- Lichtpult ----------
+       Farben der drei Stimmungen stehen oben in /assets/buehne.css. -->
+  <div class="pult">
+    <div class="pult-tasten" role="group" aria-label="Lichtpult">
+      <b>Lichtpult</b>
+      <button type="button" class="taste" data-taste="open-air" aria-pressed="true"><span aria-hidden="true" style="background: linear-gradient(90deg, #FFD21F 33.3%, #FF9CCB 33.3% 66.6%, #7FE3F2 66.6%)"></span>Open Air</button>
+      <button type="button" class="taste" data-taste="club" aria-pressed="false"><span aria-hidden="true" style="background: linear-gradient(90deg, #C9F23A 33.3%, #FF9DB4 33.3% 66.6%, #94BCFF 66.6%)"></span>Club</button>
+      <button type="button" class="taste" data-taste="akustik" aria-pressed="false"><span aria-hidden="true" style="background: linear-gradient(90deg, #FFE08A 33.3%, #FFB08A 33.3% 66.6%, #A9E5C3 66.6%)"></span>Akustik</button>
+      <button type="button" class="halt">Licht anhalten</button>
+    </div>
+    <p>Such dir eine Stimmung aus. Die Farben wechseln auf der ganzen Seite.</p>
+  </div>
 
-      <div class="leistung">
-        <h3>Websites</h3>
-        <p>Sechs Seiten, eingerichtetes Google-Profil und Hosting im ersten Jahr. Die Texte schreibe ich. Fertig in 2 bis 3 Wochen.</p>
-        <div class="leistung-preis">
-          <b>1.900 € fest</b>
-          <a href="/website-paket/">Zum Website-Paket</a>
+  <!-- ---------- Für dich ---------- -->
+  <section class="fuer" id="fuer-dich">
+    <h2>Das gehört auf deine Seite.</h2>
+    <div class="felder">
+      <div class="feldfarbe grund-1">
+        <h3>Du spielst in einer Band.</h3>
+        <p>Termine, Songs, Fotos und ein Live-Video. Dazu die Technikliste zum Runterladen und ein Kontakt, den Veranstalter sofort finden.</p>
+      </div>
+      <div class="feldfarbe grund-2">
+        <h3>Du legst auf.</h3>
+        <p>Deine Sets zum Reinhören, deine nächsten Termine und ein Anfrageformular, in dem Datum, Ort und Anlass gleich mit drinstehen.</p>
+      </div>
+      <div class="feldfarbe grund-3">
+        <h3>Du machst eigene Songs.</h3>
+        <p>Die neue Single ganz oben, alle Links zum Streamen, deine Videos und ein Newsletter, mit dem du deine Fans direkt erreichst.</p>
+      </div>
+      <div class="feldfarbe grund-4">
+        <h3>Du gründest gerade.</h3>
+        <p>Was du machst, was es kostet und wie man dich erreicht. Dazu dein Profil bei Google, damit dich Leute in deiner Nähe finden.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Line-up (Referenzen) ----------
+       Neue Referenz: einen weiteren article in .paar anhaengen. Bilder 1100 und 640 px breit
+       als WebP nach /assets/. data-licht="an" laesst das Licht beim Scrollen angehen. -->
+  <section class="lineup" id="lineup">
+    <div class="lineup-kopf" id="referenzen">
+      <h2>Line-up</h2>
+      <p>Zwei Websites, die ich gebaut habe. Beide sind online, klick dich ruhig durch.</p>
+    </div>
+
+    <article class="haupt" data-licht="an">
+      <div class="buehne">
+        <svg class="kegel mischen" aria-hidden="true" viewBox="0 0 1200 700" preserveAspectRatio="none"><path class="l1" d="M170 0L330 640A420 46 0 0 0 1170 640L190 0Z"></path><path class="l2" d="M1010 0L30 640A420 46 0 0 0 870 640L1030 0Z"></path></svg>
+        <svg class="lampe" aria-hidden="true" viewBox="-22 0 44 48" style="left: 15%; transform: translate(-50%, -100%) rotate(-42deg)"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></svg>
+        <svg class="lampe" aria-hidden="true" viewBox="-22 0 44 48" style="left: 85%; transform: translate(-50%, -100%) rotate(42deg)"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></svg>
+        <div class="geraete">
+          <img src="/assets/ref-igor-1200.webp" srcset="/assets/ref-igor-640.webp 640w, /assets/ref-igor-1200.webp 1200w" sizes="(max-width: 900px) 62vw, 60vw" alt="Startseite von igorbarbosa.de am Rechner" width="1200" height="750" loading="lazy" decoding="async">
+          <img src="/assets/ref-igor-handy-400.webp" srcset="/assets/ref-igor-handy-200.webp 200w, /assets/ref-igor-handy-400.webp 400w" sizes="14vw" alt="Startseite von igorbarbosa.de am Handy" width="400" height="821" loading="lazy" decoding="async">
         </div>
       </div>
-
-      <div class="leistung">
-        <h3>Abläufe digitalisieren</h3>
-        <p>Termine online buchen lassen, Formulare und Checklisten am Tablet statt auf Papier, Daten nur noch einmal eintippen.</p>
-        <div class="leistung-preis"><b>Preis nach dem Gespräch</b></div>
+      <div class="haupt-text">
+        <div>
+          <h3>Igor Barbosa</h3>
+          <p>Sänger. Eine lange Seite auf Deutsch und Englisch, mit Songs, Videos und Newsletter.</p>
+          <a href="https://igorbarbosa.de" target="_blank" rel="noopener">igorbarbosa.de ansehen</a>
+        </div>
+        <figure>
+          <blockquote><p>„Er hat meine Vorstellungen schnell verstanden und richtig umgesetzt, und das Ergebnis hat meine Erwartungen zu 100&nbsp;% übertroffen.“</p></blockquote>
+          <figcaption>Igor über die Zusammenarbeit</figcaption>
+        </figure>
       </div>
+    </article>
 
-      <div class="leistung leistung-letzte">
-        <h3>IT-Projekte begleiten</h3>
-        <p>Software auswählen und einführen, Angebote vergleichen und das Projekt steuern, bis alles läuft.</p>
-        <div class="leistung-preis"><b>Preis nach dem Gespräch</b></div>
+    <div class="paar">
+      <article data-licht="an">
+        <div class="buehne">
+          <svg class="kegel" aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none"><path class="l4" d="M472 0L20 388A280 30 0 0 0 580 388L488 0Z"></path></svg>
+          <svg class="lampe" aria-hidden="true" viewBox="-22 0 44 48" style="left: 80%; transform: translate(-50%, -100%) rotate(23deg)"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></svg>
+          <img src="/assets/ref-vino-1100.webp" srcset="/assets/ref-vino-640.webp 640w, /assets/ref-vino-1100.webp 1100w" sizes="(max-width: 900px) 76vw, 37vw" alt="Startseite von vino-bassum.de" width="1100" height="688" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3>Vino Bassum</h3>
+          <p>Weinbar. Weinkarte, Öffnungszeiten, Veranstaltungen und ein Knopf, der direkt WhatsApp öffnet.</p>
+          <a href="https://www.vino-bassum.de" target="_blank" rel="noopener">vino-bassum.de ansehen</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="buehne frei" data-licht="an">
+      <svg class="kegel" aria-hidden="true" viewBox="0 0 1000 520" preserveAspectRatio="none"><path class="l1" d="M488 0L10 440A490 74 0 0 0 990 440L512 0Z"></path></svg>
+      <svg class="lampe" aria-hidden="true" viewBox="-22 0 44 48" style="left: 50%; transform: translate(-50%, -100%) rotate(0deg)"><path d="M-4 0H4V10H15L21 46H-21L-15 10H-4Z"></path></svg>
+      <h3>Hier ist noch<br>Platz für dich.</h3>
+      <a class="knopf" href="#kontakt">Schreib mir</a>
+    </div>
+  </section>
+
+  <!-- ---------- Preise ----------
+       Aendert sich ein Preis: auch oben im Firmen-Steckbrief (application/ld+json) und in der
+       Beschreibung aendern. -->
+  <section class="preise" id="preise">
+    <div class="preise-kopf" id="leistungen">
+      <h2>Was es kostet.</h2>
+      <p>Texte, Hosting im ersten Jahr und eine Korrekturrunde sind beim Onepager und bei der Website dabei. Fertig in 2 bis 3 Wochen, sobald ich deine Fotos und Infos habe. Umsatzsteuer kommt nicht dazu, ich bin Kleinunternehmer.</p>
+    </div>
+    <div class="podeste">
+      <div class="podest podest-a grund-1">
+        <h3>Onepager</h3>
+        <p>Eine lange Seite</p>
+        <p class="gross">999&nbsp;€</p>
+        <ul>
+          <li>Alles Wichtige auf einer Seite, so wie bei Igor</li>
+          <li>Musik, Videos, Termine oder dein Angebot</li>
+          <li>Kontakt, Impressum und Datenschutz</li>
+        </ul>
       </div>
-
-      <p class="hinweis">Sie brauchen etwas anderes? Schreiben Sie mir einfach. Ich sage Ihnen ehrlich, ob ich helfen kann.</p>
+      <div class="podest podest-b grund-2">
+        <h3>Website</h3>
+        <p>Sechs Seiten</p>
+        <p class="gross">1.900&nbsp;€</p>
+        <ul>
+          <li>Start, Leistungen, Über dich, Kontakt, Impressum und Datenschutz</li>
+          <li>Kontaktformular</li>
+          <li>Dein Profil bei Google, fertig eingerichtet</li>
+          <li>Jede weitere Seite 180&nbsp;€</li>
+        </ul>
+      </div>
+      <div class="podest podest-c">
+        <h3>Nach Maß</h3>
+        <p>IT-Projekte rund um dein Ding</p>
+        <p class="normal">Shop für dein Merch, Buchungsanfragen, Angebote und Rechnungen.</p>
+        <p>Preis nach dem Gespräch</p>
+      </div>
     </div>
   </section>
 
   <!-- ---------- Ablauf ---------- -->
-  <section class="abschnitt" id="ablauf">
-    <div class="huelle">
-      <h2>So läuft es ab</h2>
-      <ol class="schritte">
-        <li>
-          <span class="schritt-nr">1</span>
-          <h3>Gespräch</h3>
-          <p>30 Minuten, kostenlos. Sie erzählen, worum es geht.</p>
-        </li>
-        <li>
-          <span class="schritt-nr">2</span>
-          <h3>Angebot</h3>
-          <p>Schriftlich, bevor es losgeht. Für eine Website ein Festpreis, für alles andere eine ehrliche Schätzung der Stunden.</p>
-        </li>
-        <li>
-          <span class="schritt-nr">3</span>
-          <h3>Umsetzung</h3>
-          <p>Ich baue und richte ein. Sie sehen Zwischenstände und sagen, was passt.</p>
-        </li>
-        <li>
-          <span class="schritt-nr">4</span>
-          <h3>Übergabe</h3>
-          <p>Ich zeige Ihnen alles, bis Sie selbst damit klarkommen.</p>
-        </li>
-      </ol>
-
-      <!-- Klare Saetze zum Nachlesen, auch fuer Google und KI-Antworten. Nur Fakten, die ueberall gleich gelten. -->
-      <div class="fakten">
-        <h3>Das Wichtigste in Kürze</h3>
-        <dl>
-          <div><dt>Preis</dt><dd>Eine Website kostet 1.900 € fest. Für Digitalisierung und IT-Projekte schätze ich die Stunden vorher ehrlich ab.</dd></div>
-          <div><dt>Umsatzsteuer</dt><dd>Als Kleinunternehmer berechne ich keine Umsatzsteuer. Der Preis ist der Endpreis.</dd></div>
-          <div><dt>Dauer</dt><dd>Eine Website ist 2 bis 3 Wochen nach Ihren Infos und Bildern fertig.</dd></div>
-          <div><dt>Nach dem ersten Jahr</dt><dd>Hosting kostet 15 € im Monat, mit Betreuung und 30 Minuten Änderungen 49 € im Monat. Beides ist freiwillig.</dd></div>
-          <div><dt>Ort</dt><dd>Ich sitze in Bassum. Gespräche führe ich bei Ihnen vor Ort, am Telefon oder per Video.</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Referenzen ---------- -->
-  <!-- Neue Referenz: einen weiteren .referenz-Block anhängen, Bild 1200 x 922 als WebP nach /assets/ -->
-  <section class="abschnitt grau" id="referenzen">
-    <div class="huelle">
-    <h2>Referenzen</h2>
-
-    <div class="referenz">
-      <figure class="referenz-bild">
-        <a href="https://igorbarbosa.de" target="_blank" rel="noopener">
-          <img src="/assets/igorbarbosa.webp" alt="Startseite der Website igorbarbosa.de" width="1200" height="922" loading="lazy" decoding="async">
-        </a>
-      </figure>
-      <div class="referenz-text">
-        <h3>Igor Barbosa, Sänger</h3>
-        <p>Konzept, Gestaltung und Technik kamen von mir: eigene Domain, Seite auf Deutsch und Englisch, Videos, die erst nach einem Klick laden, und eine Newsletter-Anmeldung mit Bestätigungsmail. So erreicht Igor seine Fans direkt, ohne Umweg über soziale Netzwerke.</p>
-        <blockquote class="zitat">
-          <p>„Ich kenne Dennis, seit ich 15 bin, und wusste, dass meine Website bei ihm in guten Händen ist. Trotzdem hat er mich positiv überrascht: Er hat meine Vorstellungen schnell verstanden und richtig umgesetzt, und das Ergebnis hat meine Erwartungen zu 100&nbsp;% übertroffen. Eine Zusammenarbeit kann ich nur empfehlen.“</p>
-          <footer>Igor Barbosa, Musiker</footer>
-        </blockquote>
-        <p><a href="https://igorbarbosa.de" target="_blank" rel="noopener">igorbarbosa.de ansehen</a></p>
-      </div>
-    </div>
-
-    <div class="referenz">
-      <figure class="referenz-bild">
-        <a href="https://www.vino-bassum.de" target="_blank" rel="noopener">
-          <img src="/assets/vino-bassum.webp" alt="Startseite der Website vino-bassum.de" width="1200" height="922" loading="lazy" decoding="async">
-        </a>
-      </figure>
-      <div class="referenz-text">
-        <h3>Vino Bassum</h3>
-        <p>Die Vino war einer meiner ersten Kunden. Gäste reservieren über die Seite einen Tisch und melden sich direkt.</p>
-        <p><a href="https://www.vino-bassum.de" target="_blank" rel="noopener">vino-bassum.de ansehen</a></p>
-      </div>
-    </div>
-    </div>
+  <section class="ablauf" id="ablauf">
+    <h2>So läuft’s.</h2>
+    <ol>
+      <li>
+        <h3>1. Gespräch</h3>
+        <p>Du erzählst mir, was du vorhast. Halbe Stunde, kostet nichts. Ich sage dir ehrlich, was du brauchst und was nicht.</p>
+      </li>
+      <li>
+        <h3>2. Entwurf</h3>
+        <p>Ich baue einen Entwurf und schicke dir den Link. Gefällt er dir nicht, zahlst du nichts.</p>
+      </li>
+      <li>
+        <h3>3. Livegang</h3>
+        <p>Passt alles, kommt die Rechnung. Sobald sie bezahlt ist, geht deine Seite live.</p>
+      </li>
+      <li>
+        <h3>4. Betreuung</h3>
+        <p>Nach dem ersten Jahr kostet das Hosting 15&nbsp;€ im Monat. Für 49&nbsp;€ sind 30 Minuten Änderungen im Monat dabei: Du schickst mir neue Termine, ich trage sie ein.</p>
+      </li>
+    </ol>
   </section>
 
   <!-- ---------- Kontakt ---------- -->
-  <section class="abschnitt" id="kontakt">
-    <div class="huelle kontakt">
+  <section class="kontakt">
+    <div class="kontakt-feld" id="kontakt">
       <div class="kontakt-text">
-        <h2>Melden Sie sich bei mir.</h2>
-        <p>Schreiben Sie kurz, worum es geht. Ich antworte innerhalb von zwei Werktagen.</p>
-        <p><a class="kontakt-tel" href="tel:+491777511060">0177 7511060</a><br>
-           <a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a><br>
-           <a class="kontakt-wa" data-wa href="https://wa.me/491777511060?text=Hallo%2C%20ich%20habe%20eine%20Anfrage%20an%20Peterschun." target="_blank" rel="noopener">Per WhatsApp schreiben</a></p>
+        <h2>Erzähl mir von deinem Projekt.</h2>
+        <p>Schreib kurz, worum es geht. Ich melde mich persönlich bei dir.</p>
+        <ul class="wege">
+          <li><a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a></li>
+          <li><a href="tel:+491777511060">0177 7511060</a></li>
+          <li><a data-wa href="https://wa.me/491777511060" target="_blank" rel="noopener">Per WhatsApp schreiben</a></li>
+          <li><a class="termin" href="https://calendar.app.google/Mjz9mNGJgHyKuz846" target="_blank" rel="noopener">Termin direkt buchen</a></li>
+        </ul>
       </div>
 
-      <!--
-        ============================================================
-        FORMULAR -> /kontakt/senden.php -> BREVO UND MAIL (gleiches Formular wie bisher)
-        /assets/formular.js sendet per fetch und wertet die Antwort aus.
-        Nur bei success=true geht es weiter auf /danke/.
-        BETRIEBS_ID ist in Brevo ein PFLICHTFELD, daher "ohne-code".
-        Liegt ein Brief-Code vor, ueberschreibt kampagne.js den Wert.
-        ============================================================
-      -->
-      <form class="formular" id="startform" method="POST" action="/kontakt/senden.php" data-formular novalidate>
-        <div class="feld">
-          <label for="s-name">Name</label>
-          <input type="text" id="s-name" name="NACHNAME" autocomplete="name" maxlength="200" required>
-        </div>
-        <div class="feld">
-          <label for="s-mail">E-Mail</label>
-          <input type="email" id="s-mail" name="EMAIL" autocomplete="email" required>
-        </div>
-        <div class="feld">
-          <label for="s-tel">Telefon <span class="frei">(freiwillig)</span></label>
-          <input type="tel" id="s-tel" name="TELEFON" autocomplete="tel">
-        </div>
-        <div class="feld">
-          <label for="s-text">Worum geht es?</label>
-          <textarea id="s-text" name="ANLIEGEN" maxlength="1000" required></textarea>
-        </div>
+      <div class="kontakt-form">
+        <!--
+          ============================================================
+          FORMULAR -> /kontakt/senden.php (traegt in Brevo ein und schickt
+          eine Mail an dennis@peterschun.com). Versand: /assets/formular.js.
+          Die Feldnamen in GROSSBUCHSTABEN sind die Attribute in Brevo,
+          nicht umbenennen. BETRIEBS_ID ist dort ein PFLICHTFELD, daher
+          "ohne-code". Liegt ein Brief-Code vor, setzt ihn kampagne.js.
+          ============================================================
+        -->
+        <form id="startform" method="POST" action="/kontakt/senden.php" data-formular data-fertig="gesendet" aria-label="Anfrage an Dennis" novalidate>
+          <label class="eingabe">Name<input type="text" name="NACHNAME" autocomplete="name" maxlength="200" required></label>
+          <label class="eingabe">E-Mail<input type="email" name="EMAIL" autocomplete="email" maxlength="254" required></label>
+          <label class="eingabe">Telefon (freiwillig)<input type="tel" name="TELEFON" autocomplete="tel" maxlength="60"></label>
+          <label class="eingabe">Worum geht es?<textarea name="ANLIEGEN" rows="4" maxlength="1000" required></textarea></label>
+          <div class="einwilligung">
+            <input type="checkbox" id="s-ok" name="OPT_IN" value="1" required>
+            <label for="s-ok">Du darfst meine Angaben speichern, um mir zu antworten. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</label>
+          </div>
 
-        <label class="einwilligung" for="s-ok">
-          <input type="checkbox" id="s-ok" name="OPT_IN" value="1" required>
-          <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</span>
-        </label>
+          <p class="form-error" role="alert">Da fehlt noch was. Schau bitte auf die markierten Felder.</p>
+          <button type="submit" class="senden">Anfrage senden</button>
+          <div class="form-fail" role="alert">
+            <b>Das Senden hat nicht funktioniert.</b>
+            <p>Schreib mir an <a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a> oder ruf an: <a href="tel:+491777511060">0177&nbsp;7511060</a>.</p>
+          </div>
+          <noscript><p class="form-fail on">Das Formular braucht JavaScript. Schreib mir einfach an <a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a>.</p></noscript>
 
-        <p class="form-error" role="alert">Bitte füllen Sie die rot markierten Felder aus.</p>
+          <!-- Spamfalle: muss leer bleiben, nicht entfernen. -->
+          <input type="text" name="email_address_check" value="" tabindex="-1" aria-hidden="true" autocomplete="off" class="spamfalle">
+          <input type="hidden" name="locale" value="de">
+          <input type="hidden" name="BETRIEBS_ID" value="ohne-code">
+          <input type="hidden" name="BETRIEB" value="ohne-angabe">
+          <input type="hidden" name="HERKUNFT" value="Startseite">
+        </form>
 
-        <div class="knopfreihe">
-          <button type="submit" class="knopf">Anfrage senden</button>
+        <div class="gesendet" id="gesendet" role="status" tabindex="-1" hidden>
+          <div class="konfetti" aria-hidden="true"></div>
+          <h3>Anfrage gesendet.</h3>
+          <p>Ich lese sie selbst und melde mich bei dir.</p>
         </div>
-
-        <div class="form-fail" role="alert">
-          <b>Das Senden hat nicht funktioniert.</b>
-          <p>Bitte rufen Sie mich an: <a href="tel:+491777511060">0177 7511060</a>. Oder schreiben Sie an <a href="mailto:dennis@peterschun.com">dennis@peterschun.com</a>.</p>
-        </div>
-
-        <!-- Spamfalle von Brevo: muss leer bleiben, nicht entfernen. -->
-        <input type="text" name="email_address_check" value="" tabindex="-1" aria-hidden="true" class="spamfalle">
-        <input type="hidden" name="locale" value="de">
-        <input type="hidden" name="BETRIEBS_ID" value="ohne-code">
-        <!-- Das Feld "Betrieb oder Projekt" ist seit 12/2026 nicht mehr sichtbar.
-             Der Vorgabewert bleibt, falls BETRIEB in Brevo ein Pflichtfeld ist. -->
-        <input type="hidden" name="BETRIEB" value="ohne-angabe">
-        <input type="hidden" name="HERKUNFT" value="Startseite">
-      </form>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="huelle fuss">
+<footer class="fuss">
   <span>Peterschun Websites &amp; IT-Beratung, Bassum</span>
-  <span class="fuss-links">
+  <nav aria-label="Rechtliches">
+    <a href="https://www.instagram.com/peterschun.web/" target="_blank" rel="noopener">Instagram</a>
     <a href="/impressum.html">Impressum</a>
     <a href="/datenschutz.html">Datenschutz</a>
-  </span>
+  </nav>
 </footer>
 
-<script src="/assets/kampagne.js?v=4"></script>
-<script src="/assets/formular.js?v=5"></script>
+<script src="/assets/kampagne.js?v=4" defer></script>
+<script src="/assets/formular.js?v=5" defer></script>
+<script src="/assets/buehne.js?v=1" defer></script>
 
 </body>
 </html>
